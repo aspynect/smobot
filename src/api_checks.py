@@ -47,7 +47,7 @@ def checkRunnerRole(discord_name: str, src_username: str) -> RunnerResult:
         return RunnerResult.DiscordNameNotMatch
 
     total_time = sum(
-        entry["totalTime"]
+        int(entry["totalTime"].removesuffix("s"))
         for entry in api_request_json["userGameRunnerStats"]
         if entry["gameId"] in SMO_CHECKED_GAMES
     )
